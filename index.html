@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz</title>
+<style>
+body { font-family: Arial; padding: 20px; }
+.question { margin-bottom: 20px; }
+.options button {
+  display: block;
+  margin: 5px 0;
+  padding: 8px;
+  cursor: pointer;
+}
+.correct { background-color: #4CAF50; color: white; }
+.wrong { background-color: #f44336; color: white; }
+#timer { font-size: 20px; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<h2>Quiz</h2>
+<div id="timer">Time Left: 10:00</div>
+<div id="quiz"></div>
+<button onclick="submitQuiz()">Submit</button>
+
+<h3 id="result"></h3>
+
+<script>
+const quizData = [
+{q:`Union Minister Manohar Lal Khattar launched the Operational Guidelines for the Urban Challenge Fund (UCF) along with the Credit Repayment Guarantee Sub-Scheme (CRGSS). What is the primary objective of this initiative under the Ministry of Housing and Urban Affairs (MoHUA)?`, options:["Promote rural infrastructure financing","Strengthen urban infrastructure financing and investment readiness","Expand agricultural credit support","Develop defense industrial corridors"], answer:1},
+
+{q:`The Urban Challenge Fund (UCF), aligned with the vision of Viksit Bharat @2047, includes a significant Central Assistance component. What is the total financial outlay announced?`, options:["₹50,000 crore","₹75,000 crore","₹1 lakh crore","₹1.5 lakh crore"], answer:2},
+
+{q:`Under the Urban Challenge Fund (UCF), a specific allocation has been earmarked for capacity building of urban institutions. What is the amount allocated for this purpose?`, options:["₹2,000 crore","₹5,000 crore","₹10,000 crore","₹15,000 crore"], answer:1},
+
+{q:`The Credit Repayment Guarantee Sub-Scheme (CRGSS), launched alongside UCF, provides collateral-free support up to what proportion of the loan?`, options:["50%","70%","90%","100%"], answer:2},
+
+{q:`According to the Ministry of Commerce and Industry (MoC&I), patent filings in India reached 1,43,729 in FY26. What was the percentage increase compared to FY25?`, options:["20.5%","25.7%","30.2%","35.8%"], answer:2},
+
+{q:`India’s global position in patent filings, as per the World Intellectual Property Organization (WIPO), reflects its growing innovation ecosystem. What rank did India achieve?`, options:["4th","5th","6th","7th"], answer:2},
+
+{q:`Which of the following sectors recorded the highest number of patent applications in India during FY26?`, options:["Agriculture and biotechnology","Computer-related fields and electronics","Textile and handicrafts","Renewable energy"], answer:1},
+
+{q:`Domestic patent filings in India increased significantly in FY26. What was the approximate share of domestic filings in total applications?`, options:["55%","61.8%","69.4%","75%"], answer:2},
+
+{q:`The Indian Army’s Regiment of Artillery launched its first blue-water sailing expedition named ‘Samudra Sahas’. Approximately how many nautical miles is the expedition planned to cover?`, options:["300 nautical miles","420 nautical miles","520 nautical miles","700 nautical miles"], answer:2},
+
+{q:`The ‘Samudra Sahas’ expedition was flagged off from which location along India’s western coast?`, options:["Kochi","Karwar","Marve, Mumbai","Goa"], answer:2},
+
+{q:`The Technology Development Board (TDB) signed an agreement with Casey Aviation Private Limited for the BE-JTO project. What does BE-JTO stand for?`, options:["Basic Engine Jump Take-Off","Boost Electric Jump Take-Off","Balanced Engine Jet Take-Off","Battery Enabled Jet Take-Off"], answer:1},
+
+{q:`The BE-JTO project focuses on developing a hybrid propulsion system. What is the core technological approach involved?`, options:["Fully solar-powered aviation","Integration of electric and conventional propulsion","Nuclear propulsion","Hydrogen-only propulsion"], answer:1},
+
+{q:`The Memorandum of Understanding between the Department of Telecommunications (DoT) and SEBI aims to address which major concern?`, options:["Cyber warfare","Telecom infrastructure privatization","Financial fraud via telecom misuse","Spectrum allocation"], answer:2},
+
+{q:`The MoU between DoT and SEBI was signed to specifically tackle misuse of telecom resources in which domain?`, options:["Agricultural subsidies","Securities fraud and investment scams","Military communications","Educational broadcasting"], answer:1},
+
+{q:`The TIME 100 Most Influential People 2026 list categorized individuals into six segments. Which of the following is NOT one of those categories?`, options:["Leaders","Innovators","Diplomats","Titans"], answer:2},
+
+{q:`Which of the following Indian personalities was included in TIME 100 Most Influential People 2026?`, options:["Virat Kohli","Sundar Pichai","Ratan Tata","Nandan Nilekani"], answer:1},
+
+{q:`India and Germany launched a commemorative logo marking 75 years of diplomatic relations. During which forum was this unveiled?`, options:["G20 Summit","India-EU Summit","Foreign Office Consultations (FOC) in Berlin","United Nations General Assembly"], answer:2},
+
+{q:`The commemorative logo celebrating India-Germany ties is hosted on which digital platform?`, options:["Digital India Portal","MyGov Platform","India Stack","GeM Portal"], answer:1},
+
+{q:`The Reserve Bank of India (RBI) issued amended guidelines for NBFC branch authorisation. Through which portal must applications be submitted?`, options:["e-Kuber","PRAVAAH","FinNet","INFINET"], answer:1},
+
+{q:`Under RBI’s amended norms, deposit-taking NBFCs with net owned funds (NOF) up to ₹50 crore can open branches under which condition?`, options:["Across India without restriction","Only in metropolitan cities","Only within the state of their registered office","Only in rural areas"], answer:2},
+
+{q:`Life Insurance Corporation of India (LIC) launched two digital applications ‘MyLIC’ and ‘Super Sales Saathi’. These were introduced under which digital transformation platform?`, options:["BharatNet","DIVE","DigiLocker","FINTECH GRID"], answer:1},
+
+{q:`‘MyLIC’ mobile application launched by LIC primarily targets which user group?`, options:["Insurance regulators","Policyholders","Government officials","Bank employees"], answer:1},
+
+{q:`Shriram Overseas Investments Limited received RBI approval to commence Primary Dealer (PD) business. What is the primary function of a PD in India’s financial system?`, options:["Managing insurance policies","Acting as intermediaries in government securities markets","Providing retail loans","Regulating stock exchanges"], answer:1},
+
+{q:`Primary Dealers (PDs) primarily participate in which of the following financial instruments?`, options:["Corporate bonds","Treasury Bills (T-Bills) and Government Securities (G-Secs)","Equity shares","Mutual funds"], answer:1},
+
+{q:`Razorpay partnered with OpenAI to enhance monetisation capabilities in AI-built applications. Which OpenAI platform is used for integration?`, options:["ChatGPT API","Codex","DALL·E","Whisper"], answer:1},
+
+{q:`The Razorpay–OpenAI collaboration is primarily targeted at which group?`, options:["Government agencies","Large multinational corporations","Developers and early-stage startups","Banking institutions"], answer:2},
+
+{q:`According to Government of India data, which country emerged as India’s largest trading partner in FY26?`, options:["USA","China","UAE","Germany"], answer:1},
+
+{q:`India’s trade deficit with China in FY26 widened significantly. What was the approximate deficit figure?`, options:["USD 80 billion","USD 95 billion","USD 112 billion","USD 130 billion"], answer:2},
+
+{q:`Samrat Choudhary became the Chief Minister of Bihar. What is notable about his appointment?`, options:["First independent CM","First BJP leader to become CM of Bihar","Youngest CM in India","Longest-serving CM"], answer:1},
+
+{q:`The oath of office to Bihar’s Chief Minister Samrat Choudhary was administered by whom?`, options:["Chief Justice of India","Prime Minister","Bihar Governor Syed Ata Hasnain","Speaker of Lok Sabha"], answer:2},
+
+{q:`Infosys appointed Carlos Alcaraz as its Global Brand Ambassador. He is associated with which sport?`, options:["Football","Tennis","Basketball","Cricket"], answer:1},
+
+{q:`At the ISSF World Cup 2026 in Granada, India won gold in which event?`, options:["Men’s rifle","Women’s shotgun","Mixed team 10m air pistol","Individual pistol"], answer:2},
+
+{q:`R. Vaishali won the FIDE Women’s Candidates Tournament 2026. What is the significance of this victory?`, options:["First Indian woman to win the tournament","Youngest winner","First Asian winner","First grandmaster to win"], answer:0},
+
+{q:`The FIDE Women’s Candidates Tournament follows which format?`, options:["Knockout","Swiss system","Double round-robin","League-cum-knockout"], answer:2},
+
+{q:`Siachen Day is observed annually on April 13 by the Indian Army. It commemorates which operation?`, options:["Operation Vijay","Operation Meghdoot","Operation Rakshak","Operation Parakram"], answer:1},
+
+{q:`Operation Meghdoot (1984), commemorated on Siachen Day, is significant for securing which region?`, options:["Kargil sector","Siachen Glacier","Arunachal border","Andaman region"], answer:1},
+
+{q:`The Jallianwala Bagh Massacre anniversary is observed on April 13. In which year did the massacre take place?`, options:["1905","1919","1921","1930"], answer:1},
+
+{q:`The Andhra Pradesh State Disaster Management Authority (APSDMA) signed an MoU with NRSC. What is the primary goal of this collaboration?`, options:["Flood management","Earthquake prediction","Lightning forecasting and early warning","Cyclone tracking"], answer:2},
+
+{q:`The National Remote Sensing Centre (NRSC), partner in the AP disaster management initiative, operates under which organization?`, options:["DRDO","ISRO","IMD","DST"], answer:1},
+
+{q:`The MoU between APSDMA and NRSC aims to reduce which specific risk in Andhra Pradesh?`, options:["Flood damage","Earthquake loss","Lightning-related fatalities","Landslides"], answer:2}
+];
+
+let score = 0;
+let attempted = 0;
+
+function loadQuiz() {
+  const quiz = document.getElementById("quiz");
+  quizData.forEach((item, index) => {
+    let div = document.createElement("div");
+    div.classList.add("question");
+    div.innerHTML = `<p>${index+1}. ${item.q}</p>`;
+    
+    item.options.forEach((opt, i) => {
+      let btn = document.createElement("button");
+      btn.innerText = opt;
+      btn.onclick = () => checkAnswer(btn, index, i);
+      div.appendChild(btn);
+    });
+
+    quiz.appendChild(div);
+  });
+}
+
+function checkAnswer(button, qIndex, optIndex) {
+  if(button.parentElement.classList.contains("answered")) return;
+  button.parentElement.classList.add("answered");
+
+  attempted++;
+
+  if(optIndex === quizData[qIndex].answer) {
+    button.classList.add("correct");
+    score += 1;
+  } else {
+    button.classList.add("wrong");
+    score -= 0.25;
+
+    const correctBtn = button.parentElement.children[quizData[qIndex].answer+1];
+    correctBtn.classList.add("correct");
+  }
+}
+
+function submitQuiz() {
+  document.getElementById("result").innerText =
+    `Score: ${score.toFixed(2)} / 40`;
+}
+
+// TIMER
+let time = 600;
+const timer = document.getElementById("timer");
+
+const countdown = setInterval(() => {
+  let min = Math.floor(time/60);
+  let sec = time%60;
+  timer.innerText = `Time Left: ${min}:${sec < 10 ? "0"+sec : sec}`;
+  
+  time--;
+  if(time < 0) {
+    clearInterval(countdown);
+    submitQuiz();
+  }
+},1000);
+
+loadQuiz();
+</script>
+
+</body>
+</html>
